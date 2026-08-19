@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0a09" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="IRON" />
+    <meta name="description" content="Ton coach musculation dans la poche. Progression automatique, tracking complet, zéro bullshit." />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Apple touch icons -->
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+
+    <!-- Tailwind CDN (prod: remplace par ton build Tailwind) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              stone: {
+                950: '#0c0a09',
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <title>IRON — Training App</title>
+
+    <style>
+      /* Safe area pour iPhone notch/Dynamic Island */
+      body {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        background-color: #0c0a09;
+        margin: 0;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Désactiver le pull-to-refresh sur iOS */
+      html {
+        overscroll-behavior: none;
+      }
+      /* Scrollbar custom */
+      ::-webkit-scrollbar { width: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <!-- Service Worker pour mode offline + install PWA -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('SW registered'))
+            .catch(err => console.log('SW error:', err));
+        });
+      }
+    </script>
+  </body>
+</html>
